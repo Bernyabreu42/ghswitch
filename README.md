@@ -414,6 +414,9 @@ uv run pytest
 uv run ruff check .
 ```
 
+La hoja de ruta para distribuir ejecutables autónomos, instaladores y paquetes
+sin requerir Python ni `uv` está en [DISTRIBUTION.md](DISTRIBUTION.md).
+
 Estructura principal:
 
 ```text
