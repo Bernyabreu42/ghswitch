@@ -1,0 +1,68 @@
+[project]
+name = "ghswitch"
+version = "0.1.0"
+description = "TUI for managing multiple GitHub accounts logged in with gh CLI"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [
+    { name = "Berny Abreu", email = "bernyabreu42@gmail.com" },
+]
+keywords = ["github", "gh", "cli", "tui", "textual", "multi-account"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Environment :: Console :: Curses",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: POSIX :: Linux",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Version Control",
+]
+
+dependencies = [
+    "textual>=8.2.8",
+    "rich>=15.0.0",
+    "click>=8.1",
+    "platformdirs>=4.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=1.0",
+    "pytest-textual-snapshot>=1.1.0",
+    "textual-dev>=1.8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ghswitch = "ghswitch.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/bernyabreu42/ghswitch"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ghswitch"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "B", "UP"]
+ignore = ["E501"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+addopts = "-v --tb=short"
